@@ -97,16 +97,15 @@
         text-align: center;
       }
     </style>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-LEV2QL6ZVT"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-LEV2QL6ZVT');
+    </script>
   </head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LEV2QL6ZVT"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-LEV2QL6ZVT');
-  </script>
   <body>
     <div class="content">
       <h1>Sung-Jie Hung</h1>
@@ -156,5 +155,50 @@
       </div>
     </div>
     <footer>"Software should be beautiful."</footer>
+    <script>
+      // Track link clicks
+      document.addEventListener('click', function(e) {
+        var link = e.target.closest('a');
+        if (!link) return;
+
+        var href = link.getAttribute('href');
+        var section = link.closest('section');
+        var sectionName = section ? section.querySelector('h2').textContent : 'footer';
+        var linkText = link.textContent.trim();
+
+        if (href.startsWith('mailto:')) {
+          gtag('event', 'contact', {
+            method: 'email',
+            link_text: linkText,
+            section: sectionName
+          });
+        } else if (href.endsWith('.pdf')) {
+          gtag('event', 'file_download', {
+            file_name: href,
+            link_text: linkText,
+            section: sectionName
+          });
+        } else {
+          gtag('event', 'outbound_click', {
+            link_url: href,
+            link_text: linkText,
+            section: sectionName
+          });
+        }
+      });
+
+      // Scroll depth tracking
+      var scrollThresholds = [25, 50, 75, 100];
+      var scrollFired = {};
+      window.addEventListener('scroll', function() {
+        var pct = Math.round((window.scrollY + window.innerHeight) / document.documentElement.scrollHeight * 100);
+        scrollThresholds.forEach(function(t) {
+          if (pct >= t && !scrollFired[t]) {
+            scrollFired[t] = true;
+            gtag('event', 'scroll_depth', { percent_scrolled: t });
+          }
+        });
+      });
+    </script>
   </body>
 </html>
